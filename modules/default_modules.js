@@ -27,13 +27,17 @@ class Base64EncodeModule extends BasePreModules {
 
 	onReceive(data, sock) {
 		super(data, sock)
-		data.message & data.message.text ? data.message.text = Base64.decode(data)
-		return data 
+		if (data.message & data.message.text) {
+			data.message.text = Base64.decode(data)
+		}
+		return data
 	}
 
 	onSend(data) {
 		super(data)
-		data.message & data.message.text ? data.message.text = Base64.encode(data)
+		if (data.message & data.message.text) {
+			data.message.text = Base64.encode(data)
+		}
 		return data
 	}
 }
@@ -63,14 +67,23 @@ class AES256SendModule extends BasePostModule {
 		this.secret = secret
 		this.enabled = enabled
 	}
-
-	pad(data) {
-		return 
-	}
 }
 
+function onSend(data) {
+	super(data)
+	if (secret.length != blockSize) {
+		throw new Error('Key length is invalid, must be 16 chars.')
+	}
+	return CryptoJS.AES.encrypt(data) 
+}
 
-
+function onReceive(data, sock) {
+	super(data, sock)
+	if (secret.length != blockSize) {
+		throw new Error('Key length is invalid, must be 16 chars.')
+	}
+	return CryptoJS.AES.decrypt(data) 
+}
 
 function strToBytes(str) {
 	var utf8 = unescape(encodeURLComponent(str))
@@ -81,4 +94,4 @@ function strToBytes(str) {
 	return str
 }
 
- b
+ 
