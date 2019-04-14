@@ -1,9 +1,9 @@
-function socketSendData(to, what: Jsonable, modules, errorCallback = false) {
+export function socketSendData(to, what, modules, errorCallback = false) {
     modulesCopy = Object.create(modules)
-    preSend = modulesCopy["model"]  
+    preSend = modulesCopy["model"]
     postSend = modulesCopy["binary"]
-    transformer = modulesCopy["transformer"] 
-    
+    transformer = modulesCopy["transformer"]
+
     whatCopy = Object.create(what)
     for (let index = 0; index < preSend.length; index++) {
         const module = preSend[index]
@@ -25,12 +25,12 @@ function socketSendData(to, what: Jsonable, modules, errorCallback = false) {
 
     for (let index = 0; index < postSend.length; index++) {
         const module = postSend[index]
-        if (!(module.enabled)) 
+        if (!(module.enabled))
             continue
-            whatCopy = module.whatCopy
-            statusCode = module.statusCode
+        whatCopy = module.whatCopy
+        statusCode = module.statusCode
         if (statusCode == statusError & errorCallback) {
-            errorCallBack(module, whatCopy) 
+            errorCallBack(module, whatCopy)
             return what, statusCode
         }
 
@@ -48,14 +48,14 @@ function socketSendData(to, what: Jsonable, modules, errorCallback = false) {
     }
 }
 
-function socketHandleReceived(fromS, what, modules, errorCallback = false) {
+export function socketHandleReceived(fromS, what, modules, errorCallback = false) {
     modulesCopy = Object.create(modules)
     preSend = modulesCopy["model"]
     preSend = preSend.reverse()
     postSend = modulesCopy["binary"]
     postSend = postSend.reverse()
-    transformer = modulesCopy["transformer"] 
-    
+    transformer = modulesCopy["transformer"]
+
     whatCopy = Object.create(what)
     for (let index = 0; index < postSend.length; index++) {
         const module = preSend[index]
@@ -76,11 +76,11 @@ function socketHandleReceived(fromS, what, modules, errorCallback = false) {
 
     for (let index = 0; index < preSend.length; index++) {
         const module = preSend[index]
-        if (!(module.enabled)) 
+        if (!(module.enabled))
             continue
         whatCopy = module.onReceive(whatCopy, fromS)
         if (statusCode == statusError & errorCallback) {
-            errorCallBack(module, whatCopy) 
+            errorCallBack(module, whatCopy)
             return what, statusCode
         }
 

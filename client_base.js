@@ -1,8 +1,8 @@
-String.prototype.format = String.prototype.f = function(){
-	var args = arguments
-	return this.replace(/\{(\d+)\}/g, function(m,n){
-		return args[n] ? args[n] : m
-	})
+String.prototype.format = String.prototype.f = function() {
+    var args = arguments
+    return this.replace(/\{(\d+)\}/g, function(m, n) {
+        return args[n] ? args[n] : m
+    })
 }
 const tuple = (...args) => Object.freeze(args)
 
@@ -33,11 +33,11 @@ var sockets = {}
 function onSocketOpen() {
 
 }
-  
+
 function onSocketClose(event) {
 
 }
-  
+
 function onSocketMessage(event) {
 
 }
@@ -67,7 +67,7 @@ function serverConnect(remoteHost, remotePort, peerIdOverride) {
 
     peer = Client(remoteHost, remotePort)
 
-    socket.onopen = onSocketOpen 
+    socket.onopen = onSocketOpen
     socket.onclose = onSocketClose
     socket.onmessage = onSocketMessage
     socket.onerror = onSocketError
