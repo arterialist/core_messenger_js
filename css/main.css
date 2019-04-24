@@ -1,0 +1,191 @@
+body {
+	margin: 0;
+    padding: 0;
+    color: #000;
+    background: var(--main-window-background);
+}
+
+li, ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+input, button {
+    border: none;
+    outline: none;
+    cursor: pointer;
+}
+
+p, h1, h2, h3, h4, h5, h6 {
+	margin: 0;
+}
+
+a {
+    text-decoration: none;
+    color: #000;
+}
+
+.menu > li {
+    width: 20px;
+    padding: 5px;
+}
+
+.menu > li > a:hover {
+    background: #fff;
+}
+
+.under {
+    display: none;
+    position: absolute;
+    background: var(--main-window-background);
+} 
+
+.menu li:hover ul {
+    display: block;
+}
+
+.under > li > a {   
+    padding: 0 20px;
+}
+
+.under > li > a:hover {
+    color: #fff;
+}
+
+.under > li span {
+    margin-left: 40px;
+}
+
+.container-left {
+    border: 1px solid #828790;
+    width: 30%;
+}
+
+.connect {
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    padding-top: 10px;
+}
+
+.connect > button {
+    background: #455A64;
+    padding: 5px 35px;
+    margin: 0 10px;
+    color: #fff;
+}
+
+.connect > p {
+    margin: 0 55px 0 5px;
+}
+
+.dialog > button {
+    border-left: 1px solid rgba(0,0,0,0); 
+    border-top: 1px solid rgba(0,0,0,0);
+    border-right: 1px solid rgba(0,0,0,0);
+    padding: 5px 5px;
+    background: #455A64;
+    border-top-left-radius: 6px; 
+    border-top-right-radius: 6px; 
+}
+
+.dialog > button:focus {
+    background: #546E7A;
+    border-left: 1px solid #455A64; 
+    border-top: 1px solid #455A64;
+    border-right: 1px solid #455A64;
+}
+
+.container-right {
+    width: 69%;
+    border: 1px solid #828790;
+}
+
+.case {
+    border: 1px solid #828790;
+    height: 650px;
+}
+
+.inside {
+    display: flex;
+    margin: 5px;
+    padding: 1px;
+}
+
+.message-list {
+    background: #263238;
+    height: 600px;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.position {
+    display: flex;
+    justify-content: space-between;
+}
+
+.send > input:first-child {
+    width: 980px;
+    height: 125px;
+    margin-top: 10px;
+}
+
+.send > input:last-child {
+    padding: 5px 10px;
+}
+
+.send > input {
+    background: #455A64;
+}
+
+.case img {
+    width: 40px;
+    height: 40px;
+    margin-right: 5px;
+}
+
+.message {
+    padding: 5px;
+    margin: 2px;
+    display: flex;
+    flex-direction: column;
+}
+
+.message-body {
+    padding: 5px;
+    display: inline-block;
+}
+
+.message-my > .message-body {
+    background: var(--message-my-background);
+    align-self: flex-end;
+    border-radius: 10px 10px 0px 10px;
+    color: var(--message-text);
+}
+
+.message-service > .message-body {
+    align-self: center;
+    background: var(--message-service-background);
+    border-radius: 10px;
+    color: var(--message-service-text);
+}
+
+.message-their > .message-body {
+    align-self: flex-start;
+    background: var(--message-their-background);
+    border-radius: 10px 10px 10px 0;
+    color: var(--message-text);
+}
+
+.message-title {
+    display: inline-block;
+    color: var(--nickname-text-color-default);
+    margin-bottom: 3px;
+}
+
+.message-container {
+    display: flex;
+    flex-direction: column;
+}

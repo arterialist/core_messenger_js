@@ -1,0 +1,32 @@
+* {
+    --dialogs-head-label: #DDDDDD;
+    --dialogs-list-item-background: #546E7A;
+    
+    --button-text: #DDDDDD;
+    --button-border: #546E7A;
+    --button-ackground: #455A64;
+    --button-background-pressed: #263238;
+    
+    --nickname-text-color-default: #DDDDFF;
+    --message-my-background: #546E7A;
+    --message-their-background: #37474F;
+    --message-service-background: rgba(71,94,104,0.5);
+    --messages-list-background: #263238;
+    --message-text: #FFFFFF;
+    --message-service-text: #DDDDDD;
+    
+    --main-window-background: #546E7A;
+    --side-list-background: #546E7A;
+    --side-list-text: #DDDDDD;
+    
+    --settings-categories-list-background: #263238;
+    --settings-opened-background: #546E7A;
+    --settings-category-text: #DDDDDD;
+    
+    --multiline-background: #455A64;
+    --multiline-text-color: #DDDDDD;
+    
+    --tabs-selected-tab-background: #546E7A;
+    --tabs-selected-tab-border: #455A64;
+    --tabs-unselected-tab-background: #455A64;
+}
