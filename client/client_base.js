@@ -1,8 +1,8 @@
-String.prototype.format = String.prototype.f = function(){
-	var args = arguments
-	return this.replace(/\{(\d+)\}/g, function(m,n){
-		return args[n] ? args[n] : m
-	})
+String.prototype.format = String.prototype.f = function() {
+    var args = arguments
+    return this.replace(/\{(\d+)\}/g, function(m, n) {
+        return args[n] ? args[n] : m
+    })
 }
 const tuple = (...args) => Object.freeze(args)
 
@@ -33,11 +33,11 @@ var sockets = {}
 function onSocketOpen() {
 
 }
-  
+
 function onSocketClose(event) {
 
 }
-  
+
 function onSocketMessage(event) {
 
 }
@@ -48,6 +48,7 @@ function onSocketError(error) {
 
 function serverConnect(remoteHost, remotePort, peerIdOverride) {
     const address = tuple(remoteHost, remotePort)
+    var connection = null
     if (address in Object.keys(sockets)) {
         connection = sockets[address]["connection"]
         connected = sockets[address]["used"]
@@ -58,7 +59,7 @@ function serverConnect(remoteHost, remotePort, peerIdOverride) {
         sockets[address]["used"] = true
 
     } else {
-        var connection = new WebSocket("ws://".format(remoteHost, remotePort))
+        connection = new WebSocket("ws://{}:{}".format(remoteHost, remotePort))
         sockets[address] = {
             "connection": connection,
             "used": true
@@ -67,10 +68,10 @@ function serverConnect(remoteHost, remotePort, peerIdOverride) {
 
     peer = Client(remoteHost, remotePort)
 
-    socket.onopen = onSocketOpen 
-    socket.onclose = onSocketClose
-    socket.onmessage = onSocketMessage
-    socket.onerror = onSocketError
+    connection.onopen = onSocketOpen
+    connection.onclose = onSocketClose
+    connection.onmessage = onSocketMessage
+    connection.onerror = onSocketError
 
     if (peerIdOverride) {
         peer.peerId = peerIdOverride
@@ -95,14 +96,11 @@ function disconnect(peer) {
 }
 
 function finish() {
-    Object.assign(peerIds, peerId)
+    var peerIds = null
+    Object.assign(peerIds, Object.keys(peers))
 
     for (peerId in peerIds) {
         peers[peerId].socket.close()
-        delete peerIds[peerId]
-    }
-
-    if (sock) {
-        sockets.close()
+        delete peers[peerId]
     }
 }
