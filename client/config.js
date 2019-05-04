@@ -1,1 +1,1 @@
-export const metadataLen = 24
+const metadataLen = 24

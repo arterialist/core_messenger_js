@@ -1,9 +1,8 @@
-statusOk = Math.pow(2, 0)
-statusError = Math.pow(2, 1)
-statusDrop = Math.pow(2, 2)
+const statusOk = Math.pow(2, 0)
+const statusError = Math.pow(2, 1)
+const statusDrop = Math.pow(2, 2)
 
-class PacketDropException extends Exception {
-}
+class PacketDropException extends Error { }
 
 function processingMethod(func) {
     function wrapper(args, kwargs) {
@@ -18,7 +17,8 @@ function processingMethod(func) {
             }
         }
 
-    } return wrapper
+    }
+    return wrapper
 }
 
 class BaseModule {
@@ -29,7 +29,7 @@ class BaseModule {
 
     onSend(data) {
         if (this.enabled) {
-          
+
         }
     }
 
@@ -46,18 +46,19 @@ class BaseModule {
     disable() {
         this.enabled = false
     }
+
 }
 
 class BasePreModule extends BaseModule {
     onReceive(data, sock) {
-        super(data, sock)
+        super.onReceive(data, sock)
         if (data instanceof Array) {
             throw new Exception("Invalid module usage. Got <bytes> data")
         }
     }
 
     onSend(data) {
-        super(data)
+        super.onSend(data)
         if (data instanceof Array) {
             throw new Exception("Invalid module usage. Got <bytes> data")
         }
@@ -66,18 +67,17 @@ class BasePreModule extends BaseModule {
 
 class BasePostModule extends BaseModule {
     onReceive(data, sock) {
-        super(data, sock)
+        super.onReceive(data, sock)
         if (!(data instanceof Array)) {
-            throw new Exception("Invalid module usage. Got {0} data instead of <bytes>".format(typeof(data)))
-    
+            throw new Exception("Invalid module usage. Got {0} data instead of <bytes>".format(typeof (data)))
+
         }
     }
 
     onSend(data) {
-        super(data)
+        super.onSend(data)
         if (!(data instanceof Array)) {
-            throw new Exception("Invalid module usage. Got {0} data instead of <bytes>".format(typeof(data)))
+            throw new Exception("Invalid module usage. Got {0} data instead of <bytes>".format(typeof (data)))
         }
     }
 }
-

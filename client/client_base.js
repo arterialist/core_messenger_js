@@ -1,16 +1,10 @@
-String.prototype.format = String.prototype.f = function() {
-    var args = arguments
-    return this.replace(/\{(\d+)\}/g, function(m, n) {
-        return args[n] ? args[n] : m
-    })
-}
-const tuple = (...args) => Object.freeze(args)
+//import { Base64EncodeModule, Base64SendModule, SendAsJSONModule, AES256SendModule } from './modules.js'
 
-loadedModules = {
-    "transformer": SendAsJSONModule(),
-    "model": [Base64EncodeModule()],
-    "binary": [Base64SendModule(), AES256SendModule("yoursecretkey123", false)]
-}
+// loadedModules = {
+//     "transformer": SendAsJSONModule(),
+//     "model": [Base64EncodeModule()],
+//     "binary": [Base64SendModule(), AES256SendModule("yoursecretkey123", false)]
+// }
 
 var nickname = undefined
 var local_port = undefined
@@ -54,19 +48,19 @@ function serverConnect(remoteHost, remotePort, peerIdOverride) {
         connected = sockets[address]["used"]
 
         if (connected) {
-            return ["Already connected to {}:{}".format(address[0], address[1]), null]
+            return ["Already connected to {0}:{1}".format(address[0], address[1]), null]
         }
         sockets[address]["used"] = true
 
     } else {
-        connection = new WebSocket("ws://{}:{}".format(remoteHost, remotePort))
+        connection = new WebSocket("ws://{0}:{1}".format(remoteHost, remotePort))
         sockets[address] = {
             "connection": connection,
             "used": true
         }
     }
 
-    peer = Client(remoteHost, remotePort)
+    peer = new Client(remoteHost, remotePort)
 
     connection.onopen = onSocketOpen
     connection.onclose = onSocketClose
@@ -97,10 +91,14 @@ function disconnect(peer) {
 
 function finish() {
     var peerIds = null
-    Object.assign(peerIds, Object.keys(peers))
+    if (peers != null) {
+        if (peers.keys != null) {
+            Object.assign(peerIds, Object.keys(peers))
 
-    for (peerId in peerIds) {
-        peers[peerId].socket.close()
-        delete peers[peerId]
+            for (peerId in peerIds) {
+                peers[peerId].socket.close()
+                delete peers[peerId]
+            }
+        }
     }
 }

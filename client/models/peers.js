@@ -1,15 +1,14 @@
-import { md5 } from 'tools';
-
-export class Peer extends Jsonable {
-    constructor(host, port, peer_id = null) {
+class Peer extends Jsonable {
+    constructor(host, port, peer_id) {
+        super()
         this.host = host
         this.port = port
         this.peer_id = peer_id ? this.peer_id : md5(uuidv4())
     }
 }
 
-export class Client extends Peer {
-    constructor(host, port, nickname = null, peer_id = null) {
+class Client extends Peer {
+    constructor(host, port, nickname, peer_id) {
         super(host, port, peer_id)
         this.nickname = nickname
     }
@@ -19,8 +18,8 @@ export class Client extends Peer {
     }
 }
 
-export class Server extends Peer {
-    constructor(host, port, peer_id = null) {
+class Server extends Peer {
+    constructor(host, port, peer_id) {
         super(host, port, peer_id)
     }
 

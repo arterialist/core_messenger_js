@@ -1,4 +1,4 @@
-export class Packet extends Jsonable {
+class Packet extends Jsonable {
     constructor(action = null, message = null, data = null) {
         this.action = action
         this.message = message
