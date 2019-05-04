@@ -25,7 +25,11 @@ function onSocketClose(event) {
 }
 
 function onSocketMessage(event) {
-
+    message = event.data
+    var url = new URL(event.origin)
+    if (onMessageReceivedCallback != undefined) {
+        onMessageReceivedCallback(message, sockets[tuple(url.hostname, +url.port)]["peer"])
+    }
 }
 
 function onSocketError(error) {
@@ -35,6 +39,8 @@ function onSocketError(error) {
 function serverConnect(remoteHost, remotePort, peerIdOverride) {
     const address = tuple(remoteHost, remotePort)
     var connection = null
+    peer = new Client(remoteHost, remotePort)
+
     if (address in Object.keys(sockets)) {
         connection = sockets[address]["connection"]
         connected = sockets[address]["used"]
@@ -48,11 +54,10 @@ function serverConnect(remoteHost, remotePort, peerIdOverride) {
         connection = new WebSocket("ws://{0}:{1}".format(remoteHost, remotePort))
         sockets[address] = {
             "connection": connection,
-            "used": true
+            "used": true,
+            "peer": peer
         }
     }
-
-    peer = new Client(remoteHost, remotePort)
 
     connection.onopen = onSocketOpen
     connection.onclose = onSocketClose
