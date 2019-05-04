@@ -8,6 +8,7 @@
     <link rel="stylesheet" type="text/css" href="css/colors.css">
 
     <script src="init.js"></script>
+    <script src="main.js"></script>
 
     <script src="client/config.js"></script>
 
@@ -51,7 +52,7 @@
                     <div class="connect">
                         <p>Connect to:</p>
                         <button>Server</button>
-                        <button>Client</button>
+                        <button onclick="connect()">Client</button>
                     </div>
                     <div class="dialog">
                         <button>Dialogs</button>
@@ -59,31 +60,14 @@
                     </div>
                 </div>
                 <div class="case">
-                    <div class="inside">
-                        <div>
-                            <img src="./img/p2p_icon.png" alt="z">
-                        </div>
-                        <div>
-                            <p>Dialog With</p>
-                            <p>127.0.0.1:52598</p>
-                        </div>
-                    </div>
                 </div>
             </div>
             <div class="container-right">
                 <div class="message-list">
-                    <div class="message-container">
-                        <div class="message message-their">
-                            <div class="message-title">poegnjoiqwgoirnvliwiurn813ru</div>
-                            <div class="message-body">
-                                ekrngiowjuei
-                            </div>
-                        </div>
-                    </div>
                 </div>
                 <div class="send">
-                    <input type="text">
-                    <input type="submit" value="Send">
+                    <input type="text" id="input-message-content">
+                    <button onclick="sendMessage()">Send</button>
                 </div>
             </div>
         </div>

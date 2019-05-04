@@ -126,17 +126,17 @@ a {
     justify-content: space-between;
 }
 
-.send > input:first-child {
+.send > input:first-child, .send > button:first-child {
     width: 980px;
     height: 125px;
     margin-top: 10px;
 }
 
-.send > input:last-child {
+.send > input:last-child, .send > button:last-child {
     padding: 5px 10px;
 }
 
-.send > input {
+.send > input, .send > button {
     background: #455A64;
 }
 
