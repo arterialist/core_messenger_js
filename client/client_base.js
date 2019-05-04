@@ -9,7 +9,7 @@ const tuple = (...args) => Object.freeze(args)
 loadedModules = {
     "transformer": SendAsJSONModule(),
     "model": [Base64EncodeModule()],
-    "binary": [Base64SendModule(), AES256SendModule("yoursecretkey123", enabled = False)]
+    "binary": [Base64SendModule(), AES256SendModule("yoursecretkey123", false)]
 }
 
 var nickname = undefined
