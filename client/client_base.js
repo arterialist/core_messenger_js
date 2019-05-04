@@ -1,11 +1,3 @@
-//import { Base64EncodeModule, Base64SendModule, SendAsJSONModule, AES256SendModule } from './modules.js'
-
-// loadedModules = {
-//     "transformer": SendAsJSONModule(),
-//     "model": [Base64EncodeModule()],
-//     "binary": [Base64SendModule(), AES256SendModule("yoursecretkey123", false)]
-// }
-
 var nickname = undefined
 var local_port = undefined
 var listening = false
