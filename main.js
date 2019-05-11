@@ -37,3 +37,24 @@ function onMessageReceivedCallback(messageText, peer) {
 
 	document.getElementsByClassName("message-list")[0].innerHTML = messagesDOM
 }
+
+function general() {
+	clear()
+ 	document.getElementsByClassName("general")[0].style.display = "block";
+}
+
+function messaging() {
+	clear()
+	document.getElementsByClassName("messaging")[0].style.display = "block";
+}
+
+function userinterface() {
+	clear()
+	document.getElementsByClassName("userinterface")[0].style.display = "block";
+}
+
+function clear() {
+	for (i = 0; i < document.getElementsByClassName("settings-details").length; i++) {
+		document.getElementsByClassName("settings-details")[i].style.display = "none"
+	}
+}

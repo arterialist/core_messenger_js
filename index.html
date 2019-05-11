@@ -33,16 +33,16 @@
                 <nav>
                     <ul class="menu">
                         <li>
-                            <a href="#">File</a>
+                            <a href="#">Файлы</a>
                             <ul class="under">
                                 <li>
-                                    <a href="#">Toggle Listening</a>
+                                    <a href="#">Переключить прослушивание</a>
                                 </li>
                                 <li>
-                                    <a href="#">Settings</a>
+                                    <a href="#">Настройки</a>
                                 </li>
                                 <li>
-                                    <a href="#">Quit</a>
+                                    <a href="#">Выход</a>
                                 </li>
                             </ul>
                         </li>
@@ -50,13 +50,13 @@
                 </nav>
                 <div>
                     <div class="connect">
-                        <p>Connect to:</p>
-                        <button>Server</button>
-                        <button onclick="connect()">Client</button>
+                        <p>Подключиться к:</p>
+                        <button>Сервер</button>
+                        <button onclick="connect()">Клиент</button>
                     </div>
                     <div class="dialog">
-                        <button>Dialogs</button>
-                        <button>Incoming Connections</button>
+                        <button>Диалоги</button>
+                        <button>Входящие соединения</button>
                     </div>
                 </div>
                 <div class="case">
@@ -68,10 +68,43 @@
             </div>
             <div class="send">
                 <input type="text" id="input-message-content">
-                <button onclick="sendMessage()">Send</button>
+                <button onclick="sendMessage()">Отправить</button>
             </div>
         </div>
     </header>
+    <!-- <section>
+        <div class="settings">
+            <div class="block-left">
+                <button onclick="general()">General</button>
+                <button onclick="messaging()">Messaging</button>
+                <button onclick="userinterface()">User Interface</button>
+            </div>
+            <div class="block-right">
+                <div class="all">
+                    <div class="general settings-details">
+                        <p>Save Startup Data</p>
+                        <input type="checkbox">
+                    </div>
+                    <div class="messaging settings-details">
+                        <p>Use Ctrl + Enter for sending messages</p>
+                        <input type="checkbox">
+                    </div>
+                    <div class="userinterface settings-details">
+                        <p>Enable Smooth Scroll in messages list.</p>
+                        <input type="checkbox">
+                        <p>Theme File</p>
+                        <input type="text">
+                        <button>Choose</button>
+                    </div>
+                </div>
+                <div class="navigation">
+                    <button>OK</button>
+                    <button>Apply</button>
+                    <button>Cancel</button>
+                </div>
+            </div>
+        </div>
+    </section> -->
 </body>
 
 </html>
