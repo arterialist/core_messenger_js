@@ -23,7 +23,7 @@ function processingMethod(func) {
 
 class BaseModule {
     constructor(enabled = true) {
-        console.log("Module {} loaded".format())
+        console.log("Module {0} loaded".format(this.constructor.name))
         this.enabled = enabled
     }
 

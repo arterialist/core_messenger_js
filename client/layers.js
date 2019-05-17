@@ -27,14 +27,13 @@ function socketSendData(to, what, modules, errorCallback = false) {
         const module = postSend[index]
         if (!(module.enabled)) 
             continue
-            whatCopy = module.whatCopy
-            statusCode = module.statusCode
+        whatCopy = module.preSend(whatCopy)
         if (statusCode == statusError & errorCallback) {
             errorCallBack(module, whatCopy) 
             return what, statusCode
         }
 
-        if (statuseCode == statusDrop) {
+        if (statusCode == statusDrop) {
             return what, statusCode
         }
     }

@@ -82,13 +82,4 @@ class AES256SendModule extends BasePostModule {
 		}
 		return CryptoJS.AES.decrypt(data)
 	}
-
-	strToBytes(str) {
-		var utf8 = unescape(encodeURLComponent(str))
-		var arr = []
-		for (var i = 0; i < utf8.length; i++) {
-			arr.push(utf8.charCodeAt(i))
-		}
-		return str
-	}
 }

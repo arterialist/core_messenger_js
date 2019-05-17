@@ -15,6 +15,11 @@ var peers = {}
 var incomingConnections = {}
 var sockets = {}
 
+loadedModules = {
+    "transformer": new SendAsJSONModule(),
+    "model": [new Base64EncodeModule()],
+    "binary": [new Base64SendModule(), new AES256SendModule("yoursecretkey123", false)],
+}
 
 function onSocketOpen() {
 
@@ -68,7 +73,7 @@ function serverConnect(remoteHost, remotePort, peerIdOverride) {
         peer.peerId = peerIdOverride
     }
 
-    peers[peer.peerId] = {
+    peers[peer.peer_id] = {
         "peer": peer,
         "socket": connection
     }
@@ -77,13 +82,17 @@ function serverConnect(remoteHost, remotePort, peerIdOverride) {
 }
 
 function disconnect(peer) {
-    if (peer.peerId in Object.keys(peers)) {
-        peers.pop(peer.peerId)
+    if (peer.peer_id in Object.keys(peers)) {
+        peers.pop(peer.peer_id)
     }
 
     if (tuple(peerHost, peerPort) in Object.keys(sockets)) {
         sockets[tuple(peerHost, peerPort)]['used'] = false
     }
+}
+
+function sendMessage(peerId, message) {
+    socketSendData(peers[peerId]["socket"], message, loadedModules)
 }
 
 function finish() {

@@ -1,7 +1,8 @@
 class Message extends Jsonable {
     constructor(message_id = null, timestamp = null, text = null, attachments = null, mine = false) {
-        this.message_id = message_id ? this.message_id : md5(uuidv4())
-        this.timestamp = timestamp ? this.timestamp : new Date.getTime()
+        super()
+        this.message_id = message_id ? message_id : md5(uuidv4())
+        this.timestamp = timestamp ? timestamp : new Date().getTime()
         this.text = text
         this.attachments = attachments
         this.mine = mine
@@ -10,6 +11,7 @@ class Message extends Jsonable {
 
 class Attachment extends Jsonable {
     constructor(link = null) {
+        super()
         this.link = link
     }
 }
@@ -28,7 +30,7 @@ class Audio extends Attachment {
     }
 }
 
-class Data {
+class Data extends Jsonable {
     consrtuctor(content = null) {
         if (content === null) {
             content = {}

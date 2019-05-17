@@ -9,7 +9,7 @@ class Jsonable {
 		}
 		return obj
 	}
-	
+
 	fromJsonObj(jsonObj) {
 		var obj = new Jsonable()
 		var keys = Object.keys(jsonObj)
@@ -19,9 +19,8 @@ class Jsonable {
 		}
 		return obj
 	}
-	
+
 	toJson() {
 		return JSON.stringify(this)
 	}
 }
-    
