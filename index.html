@@ -52,7 +52,7 @@
                     <div class="connect">
                         <p>Подключиться к:</p>
                         <button>Сервер</button>
-                        <button onclick="connect()">Клиент</button>
+                        <button onclick="main_connectToClient()">Клиент</button>
                     </div>
                     <div class="dialog">
                         <button>Диалоги</button>
@@ -68,16 +68,16 @@
             </div>
             <div class="send">
                 <input type="text" id="input-message-content">
-                <button onclick="sendMessage()">Отправить</button>
+                <button onclick="main_sendMessage()">Отправить</button>
             </div>
         </div>
     </header>
     <!-- <section>
         <div class="settings">
             <div class="block-left">
-                <button onclick="general()">General</button>
-                <button onclick="messaging()">Messaging</button>
-                <button onclick="userinterface()">User Interface</button>
+                <button onclick="main_settingsShowGeneralTab()">General</button>
+                <button onclick="main_settingsShowMessagingTab()">Messaging</button>
+                <button onclick="main_settingsShowUITab()">User Interface</button>
             </div>
             <div class="block-right">
                 <div class="all">

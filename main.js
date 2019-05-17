@@ -4,7 +4,7 @@ messagesDOM = ""
 
 currentDialog = tuple()
 
-function connect() {
+function main_connectToClient() {
 	host = prompt("Enter host:")
 	port = prompt("Enter port:")
 
@@ -17,18 +17,21 @@ function connect() {
 	document.getElementsByClassName("case")[0].innerHTML = dialogsDOM
 }
 
-function sendMessage() {
-	messageText = document.getElementById("input-message-content").value
+function main_sendMessage() {
+	if (sockets[currentDialog]) {
+		messageText = document.getElementById("input-message-content").value
 
-	sockets[currentDialog]["connection"].send(messageText)
+		message = new Message(null, null, messageText, null, true)
+		sendMessage(sockets[currentDialog]["peer"].peer_id, message)
 
-	messageHtml = "<div class='message-container'> <div class='message message-my'> <div class='message-title'></div> <div class='message-body'>{0}</div> </div> </div>".format(messageText)
-	messagesDOM = messagesDOM + messageHtml
+		messageHtml = "<div class='message-container'> <div class='message message-my'> <div class='message-title'></div> <div class='message-body'>{0}</div> </div> </div>".format(messageText)
+		messagesDOM = messagesDOM + messageHtml
 
-	document.getElementsByClassName("message-list")[0].innerHTML = messagesDOM
+		document.getElementsByClassName("message-list")[0].innerHTML = messagesDOM
+	}
 }
 
-function onMessageReceivedCallback(messageText, peer) {
+function main_onMessageReceivedCallback(messageText, peer) {
 
 	messageType = "their"
 
@@ -38,22 +41,22 @@ function onMessageReceivedCallback(messageText, peer) {
 	document.getElementsByClassName("message-list")[0].innerHTML = messagesDOM
 }
 
-function general() {
+function main_settingsShowGeneralTab() {
 	clear()
- 	document.getElementsByClassName("general")[0].style.display = "block";
+	document.getElementsByClassName("general")[0].style.display = "block";
 }
 
-function messaging() {
+function main_settingsShowMessagingTab() {
 	clear()
 	document.getElementsByClassName("messaging")[0].style.display = "block";
 }
 
-function userinterface() {
+function main_settingsShowUITab() {
 	clear()
 	document.getElementsByClassName("userinterface")[0].style.display = "block";
 }
 
-function clear() {
+function main_settingsClearTabs() {
 	for (i = 0; i < document.getElementsByClassName("settings-details").length; i++) {
 		document.getElementsByClassName("settings-details")[i].style.display = "none"
 	}
