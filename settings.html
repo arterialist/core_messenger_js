@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Settings</title>
+
+    <link rel="stylesheet" type="text/css" href="css/main.css">
+    <link rel="stylesheet" type="text/css" href="css/colors.css">
+
+    <script src="init.js"></script>
+    <script src="main.js"></script>
+</head>
+
+<body>
+    <section id="setting">
+        <div class="settings">
+            <div class="block-left">
+                <button onclick="main_settingsShowGeneralTab()">General</button>
+                <button onclick="main_settingsShowMessagingTab()">Messaging</button>
+                <button onclick="main_settingsShowUITab()">User Interface</button>
+            </div>
+            <div class="block-right">
+                <div class="all">
+                    <div class="general settings-details">
+                        <p>Save Startup Data</p>
+                        <input type="checkbox">
+                    </div>
+                    <div class="messaging settings-details">
+                        <p>Use Ctrl + Enter for sending messages</p>
+                        <input type="checkbox">
+                    </div>
+                    <div class="userinterface settings-details">
+                        <p>Enable Smooth Scroll in messages list.</p>
+                        <input type="checkbox">
+                        <p>Theme File</p>
+                        <input type="text">
+                        <button>Choose</button>
+                    </div>
+                </div>
+            </div>
+            <div class="navigation">
+                <button>OK</button>
+                <button>Apply</button>
+                <button id="cancel" onclick="main_closeSettings()">Cancel</button>
+            </div>
+        </div>
+    </section>
+</body>
+
+</html>

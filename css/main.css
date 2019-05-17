@@ -90,16 +90,16 @@ a {
     border-top: 1px solid rgba(0,0,0,0);
     border-right: 1px solid rgba(0,0,0,0);
     padding: 5px 5px;
-    background: #455A64;
+    background: var(--button-background);
     border-top-left-radius: 6px; 
     border-top-right-radius: 6px; 
 }
 
 .dialog > button:focus {
     background: #546E7A;
-    border-left: 1px solid #455A64; 
-    border-top: 1px solid #455A64;
-    border-right: 1px solid #455A64;
+    border-left: 1px solid var(--tabs-selected-tab-border); 
+    border-top: 1px solid var(--tabs-selected-tab-border);
+    border-right: 1px solid var(--tabs-selected-tab-border);
 }
 
 .container-right {
@@ -118,7 +118,7 @@ a {
 }
 
 .message-list {
-    background: #263238;
+    background: var(--button-background-pressed);
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -133,6 +133,7 @@ a {
     grid-template-areas: "container-left container-right""container-left send";
     height: 100vh;
 }
+
 .send {
     grid-area: send;
     margin-top: 10px;
@@ -148,7 +149,7 @@ a {
 }
 
 .send > input, .send > button {
-    background: #455A64;
+    background: var(--button-background);
 }
 
 .case img {
@@ -205,25 +206,63 @@ a {
 
 .settings {
     color: #fff;
-    position: absolute;
-    background: #479;
-    height: 500px;
-    width: 450px;
-    top: 0;
-    left: 0;
-    margin: auto;
-    display: flex;
+    background: var(--main-window-background);
 }
 
 .block-left {
-    background: #263238;
+    grid-area: block-left;
+    background: var(--messages-list-background);
     display: flex;
     flex-direction: column;
-    width: 40%;
+}
+
+.block-left > button {
+    text-align: left;
+    color: var(--message-service-text);
+    background: var(--button-background-pressed);
+    padding: 2px 0 2px 4px;
+    border: none;
+}
+
+.block-left > button:hover {
+    background: rgba(7,18,56,0.5)
+}
+
+.block-left > button:focus {
+    background: rgb(7,18,56)
+}
+
+.block-right {
+    grid-area: block-right;
+    border: 1px solid #828790; 
+    margin: 10px;
+}
+
+.navigation {
+    grid-area: navigation;
+    display: flex;
+    justify-content: flex-end;
+    margin-right: 15px;
+}
+
+.navigation > button {
+    margin: 10px 5px;
+    background: var(--button-background);
+    padding: 4px 13px;
+    color: var(--message-service-text);
+    font-size: 10px;
 }
 
 .general, .messaging, .userinterface {
     display: none;
     padding: 10px;
     margin: 10px;
+}
+
+.settings {
+    display: grid;
+    grid-template-columns: 0.7fr 1.3fr;
+    grid-template-rows: 1.8fr 0.2fr;
+    grid-template-areas: "block-left block-right""block-left navigation";
+    height: 100vh;
 }

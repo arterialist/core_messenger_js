@@ -42,17 +42,17 @@ function main_onMessageReceivedCallback(messageText, peer) {
 }
 
 function main_settingsShowGeneralTab() {
-	clear()
+	main_settingsClearTabs()
 	document.getElementsByClassName("general")[0].style.display = "block";
 }
 
 function main_settingsShowMessagingTab() {
-	clear()
+	main_settingsClearTabs()
 	document.getElementsByClassName("messaging")[0].style.display = "block";
 }
 
 function main_settingsShowUITab() {
-	clear()
+	main_settingsClearTabs()
 	document.getElementsByClassName("userinterface")[0].style.display = "block";
 }
 
@@ -60,4 +60,14 @@ function main_settingsClearTabs() {
 	for (i = 0; i < document.getElementsByClassName("settings-details").length; i++) {
 		document.getElementsByClassName("settings-details")[i].style.display = "none"
 	}
+}
+
+function main_showSettings() {
+	window.open("./settings.html", "myWindow", 'width=800,height=600');
+	window.close();
+	return false
+}
+
+function main_closeSettings() {
+	document.getElementById("setting").style.display = "none";
 }
