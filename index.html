@@ -7,23 +7,23 @@
     <link rel="stylesheet" type="text/css" href="css/main.css">
     <link rel="stylesheet" type="text/css" href="css/colors.css">
 
-    <script src="init.js"></script>
-    <script src="main.js"></script>
+    <script src="js/init.js"></script>
+    <script src="js/main.js"></script>
 
-    <script src="client/config.js"></script>
+    <script src="js/client/config.js"></script>
 
-    <script src="client/models/base.js"></script>
-    <script src="client/models/tools.js"></script>
-    <script src="client/models/peers.js"></script>
-    <script src="client/models/actions.js"></script>
-    <script src="client/models/packets.js"></script>
-    <script src="client/models/messages.js"></script>
+    <script src="js/client/models/base.js"></script>
+    <script src="js/client/models/tools.js"></script>
+    <script src="js/client/models/peers.js"></script>
+    <script src="js/client/models/actions.js"></script>
+    <script src="js/client/models/packets.js"></script>
+    <script src="js/client/models/messages.js"></script>
 
-    <script src="client/modules/module.js"></script>
-    <script src="client/modules/default_modules.js"></script>
+    <script src="js/client/modules/module.js"></script>
+    <script src="js/client/modules/default_modules.js"></script>
 
-    <script src="client/layers.js"></script>
-    <script src="client/client_base.js"></script>
+    <script src="js/client/layers.js"></script>
+    <script src="js/client/client_base.js"></script>
 </head>
 
 <body>
@@ -67,7 +67,7 @@
                 </div>
             </div>
             <div class="send">
-                <input type="text" id="input-message-content">
+                <textarea id="input-message-content"></textarea>
                 <button onclick="main_sendMessage()">Отправить</button>
             </div>
         </div>

@@ -139,16 +139,23 @@ a {
     margin-top: 10px;
 }
 
-.send > input:first-child, .send > button:first-child {
-    width: 90%;
-    padding: 10px 0 100px 5px;
+.send > textarea:first-child, .send > button:first-child {
+    width: 85%;
+    padding: 10px 0 0px 5px;
 }
 
-.send > input:last-child, .send > button:last-child {
+.send > textarea:last-child, .send > button:last-child {
     padding: 5px 15px;
 }
 
-.send > input, .send > button {
+.send > textarea {
+    background: var(--multiline-background);
+    color: var(--multiline-text-color);
+    height: 80px;
+    max-height: 80px;
+}
+
+.send > button {
     background: var(--button-background);
 }
 

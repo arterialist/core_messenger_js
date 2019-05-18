@@ -64,10 +64,9 @@ function main_settingsClearTabs() {
 
 function main_showSettings() {
 	window.open("./settings.html", "myWindow", 'width=800,height=600');
-	window.close();
 	return false
 }
 
 function main_closeSettings() {
-	document.getElementById("setting").style.display = "none";
+	window.close()
 }
