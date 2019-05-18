@@ -70,7 +70,7 @@ function serverConnect(remoteHost, remotePort, peerIdOverride) {
     connection.onerror = onSocketError
 
     if (peerIdOverride) {
-        peer.peerId = peerIdOverride
+        peer.peer_id = peerIdOverride
     }
 
     peers[peer.peer_id] = {
