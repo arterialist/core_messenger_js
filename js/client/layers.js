@@ -4,13 +4,13 @@ function socketSendData(to, what, modules, errorCallback = false) {
     postSend = modulesCopy["binary"]
     transformer = modulesCopy["transformer"] 
     
+    statusCode = statusOk
     whatCopy = Object.create(what)
     for (let index = 0; index < preSend.length; index++) {
         const module = preSend[index]
         if (!(module.enabled))
             continue
-        whatCopy = module.whatCopy
-        statusCode = module.statusCode
+        whatCopy = module.onSend(whatCopy)
         if (statusCode == statusError & errorCallback) {
             errorCallBack(module, whatCopy)
             return what, statusCode
@@ -27,7 +27,7 @@ function socketSendData(to, what, modules, errorCallback = false) {
         const module = postSend[index]
         if (!(module.enabled)) 
             continue
-        whatCopy = module.preSend(whatCopy)
+        whatCopy = module.onSend(whatCopy)
         if (statusCode == statusError & errorCallback) {
             errorCallBack(module, whatCopy) 
             return what, statusCode
@@ -43,7 +43,7 @@ function socketSendData(to, what, modules, errorCallback = false) {
         if (dataLength > Math.pow(2, 16)) {
             return what, statusDrop
         }
-        to.send("@{0}@".format(String(dataLength).padStart(metaDataLen, '0') + whatCopy))
+        to.send("@{0}@{1}".format(String(dataLength).padStart(metadataLen, '0'), whatCopy))
     }
 }
 
@@ -55,12 +55,13 @@ function socketHandleReceived(fromS, what, modules, errorCallback = false) {
     postSend = postSend.reverse()
     transformer = modulesCopy["transformer"] 
     
+    statusCode = statusOk
     whatCopy = Object.create(what)
     for (let index = 0; index < postSend.length; index++) {
         const module = preSend[index]
         if (!(module.enabled))
             continue
-        whatCopy = module.onSend(whatCopy)
+        whatCopy = module.onReceive(whatCopy)
         if (statusCode == statusError & errorCallback) {
             errorCallBack(module, whatCopy)
             return what, statusCode

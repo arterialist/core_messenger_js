@@ -53,14 +53,14 @@ class BasePreModule extends BaseModule {
     onReceive(data, sock) {
         super.onReceive(data, sock)
         if (data instanceof Array) {
-            throw new Exception("Invalid module usage. Got <bytes> data")
+            throw new Error("Invalid module usage. Got <bytes> data")
         }
     }
 
     onSend(data) {
         super.onSend(data)
         if (data instanceof Array) {
-            throw new Exception("Invalid module usage. Got <bytes> data")
+            throw new Error("Invalid module usage. Got <bytes> data")
         }
     }
 }
@@ -69,15 +69,16 @@ class BasePostModule extends BaseModule {
     onReceive(data, sock) {
         super.onReceive(data, sock)
         if (!(data instanceof Array)) {
-            throw new Exception("Invalid module usage. Got {0} data instead of <bytes>".format(typeof (data)))
-
+            //temporary comment
+            //throw new Error("Invalid module usage. Got {0} data instead of <bytes>".format(typeof(data)))
         }
     }
 
     onSend(data) {
         super.onSend(data)
         if (!(data instanceof Array)) {
-            throw new Exception("Invalid module usage. Got {0} data instead of <bytes>".format(typeof (data)))
+            //temporary comment
+            //throw new Error("Invalid module usage. Got {0} data instead of <bytes>".format(typeof(data)))
         }
     }
 }

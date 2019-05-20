@@ -1,5 +1,6 @@
 class Packet extends Jsonable {
     constructor(action = null, message = null, data = null) {
+        super()
         this.action = action
         this.message = message
         this.data = data
@@ -7,15 +8,12 @@ class Packet extends Jsonable {
 
     fromJsonObj(jsonObj) {
         packet = new Packet(
-            Action.fromJsonObj,
-            jsonObj["action"],
-            Message.fromJsonObj,
-            jsonObj["message"]
+            Action.fromJsonObj(jsonObj["action"]),
+            Message.fromJsonObj(jsonObj["message"])
         )
 
         if (josnObj["data"]) {
-            Data.formJsonObj,
-                jsonObj["data"]
+            Data.formJsonObj(jsonObj["data"])
         }
 
         return packet

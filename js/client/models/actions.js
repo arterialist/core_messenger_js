@@ -1,59 +1,60 @@
 class Action extends Jsonable {
-    constructor(action = "new") {
-        this.action = action
+    constructor(action) {
+        super()
+        this.action = action == null ? "new" : action
     }
 }
 
 class NewMessageAction extends Action {
     constructor() {
-        super(action = "new")
+        super("new")
     }
 }
 
 class EditMessageAction extends Action {
     constructor() {
-        super(action = "edit")
+        super("edit")
     }
 }
 
 class ForwardMessageAction extends Action {
     constructor() {
-        super(action = "Forward")
+        super("forward")
     }
 }
 
 class DeleteMessageAction extends Action {
     constructor() {
-        super(action = "delate")
+        super("delete")
     }
 }
 
 class PeerInfoAction extends Action {
     constructor() {
-        super(action = "info")
+        super("info")
     }
 }
 
 class ChatSyncAction extends Action {
     constructor() {
-        super(action = "chat_sync")
+        super("chat_sync")
     }
 }
 
 class ServiceAction extends Action {
     constructor() {
-        super(action = "service")
+        super("service")
     }
 }
 
 class DisconnectAction extends Action {
     constructor() {
-        super(action = "disconnect")
+        super("disconnect")
     }
 }
 
 class ConnectAction extends Action {
     constructor() {
-        super(action = "connect")
+        super("connect")
     }
 }

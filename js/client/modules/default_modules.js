@@ -27,16 +27,16 @@ class Base64EncodeModule extends BasePreModule {
 
 	onReceive(data, sock) {
 		super.onReceive(data, sock)
-		if (data.message & data.message.text) {
-			data.message.text = Base64.decode(data)
+		if (data.message != null & data.message.text != null) {
+			data.message.text = atob(data)
 		}
 		return data
 	}
 
 	onSend(data) {
 		super.onSend(data)
-		if (data.message & data.message.text) {
-			data.message.text = Base64.encode(data)
+		if (data.message != null & data.message.text != null) {
+			data.message.text = btoa(data)
 		}
 		return data
 	}
@@ -50,13 +50,13 @@ class Base64SendModule extends BasePostModule {
 
 	onReceive(data, sock) {
 		super.onReceive(data, sock)
-		data = Base64.decode(data)
+		data = atob(data)
 		return data
 	}
 
 	onSend(data) {
-		super.onSend(enabled)
-		data = Base64.encode(data)
+		super.onSend(data)
+		data = btoa(data)
 		return data
 	}
 }
