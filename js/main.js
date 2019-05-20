@@ -22,7 +22,8 @@ function main_sendMessage() {
 		messageText = document.getElementById("input-message-content").value
 
 		message = new Message(null, null, messageText, null, true)
-		sendMessage(sockets[currentDialog]["peer"].peer_id, message)
+		packet = new Packet(new NewMessageAction(), message)
+		sendMessage(sockets[currentDialog]["peer"].peer_id, packet)
 
 		messageHtml = "<div class='message-container'> <div class='message message-my'> <div class='message-title'></div> <div class='message-body'>{0}</div> </div> </div>".format(messageText)
 		messagesDOM = messagesDOM + messageHtml
