@@ -30,10 +30,12 @@ function onSocketClose(event) {
 }
 
 function onSocketMessage(event) {
-    message = event.data
+    var message = event.data
     var url = new URL(event.origin)
     if (onMessageReceivedCallback != undefined) {
-        onMessageReceivedCallback(message, sockets[tuple(url.hostname, +url.port)]["peer"])
+        const sock = sockets[tuple(url.hostname, +url.port)]["peer"];
+        var data = socketHandleReceived(sock, message, loadedModules)
+        onMessageReceivedCallback(data, sock)
     }
 }
 
@@ -44,7 +46,7 @@ function onSocketError(error) {
 function serverConnect(remoteHost, remotePort, peerIdOverride) {
     const address = tuple(remoteHost, remotePort)
     var connection = null
-    peer = new Client(remoteHost, remotePort)
+    var peer = new Client(remoteHost, remotePort)
 
     if (address in Object.keys(sockets)) {
         connection = sockets[address]["connection"]

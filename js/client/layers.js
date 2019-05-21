@@ -5,7 +5,7 @@ function socketSendData(to, what, modules, errorCallback = false) {
     transformer = modulesCopy["transformer"] 
     
     statusCode = statusOk
-    whatCopy = Object.create(what)
+    whatCopy = Object.assign({}, what)
     for (let index = 0; index < preSend.length; index++) {
         const module = preSend[index]
         if (!(module.enabled))
@@ -56,9 +56,9 @@ function socketHandleReceived(fromS, what, modules, errorCallback = false) {
     transformer = modulesCopy["transformer"] 
     
     statusCode = statusOk
-    whatCopy = Object.create(what)
+    whatCopy = what.substring(metadataLen + 2, Infinity)
     for (let index = 0; index < postSend.length; index++) {
-        const module = preSend[index]
+        const module = postSend[index]
         if (!(module.enabled))
             continue
         whatCopy = module.onReceive(whatCopy)
@@ -84,11 +84,11 @@ function socketHandleReceived(fromS, what, modules, errorCallback = false) {
             return what, statusCode
         }
 
-        if (statuseCode == statusDrop) {
+        if (statusCode == statusDrop) {
             return what, statusCode
         }
     }
 
-    return what, statusCode
+    return whatCopy
 
 }

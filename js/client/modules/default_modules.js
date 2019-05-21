@@ -10,7 +10,7 @@ class SendAsJSONModule extends BaseModule {
 
 	onReceive(data, sock) {
 		super.onReceive(data, sock)
-		return Action.fromJsonObj(json.parse(data))
+		return JSON.parse(data)
 	}
 
 	disable() {
@@ -28,7 +28,7 @@ class Base64EncodeModule extends BasePreModule {
 	onReceive(data, sock) {
 		super.onReceive(data, sock)
 		if (data.message != null & data.message.text != null) {
-			data.message.text = atob(data)
+			data.message.text = atob(data.message.text)
 		}
 		return data
 	}
@@ -36,7 +36,7 @@ class Base64EncodeModule extends BasePreModule {
 	onSend(data) {
 		super.onSend(data)
 		if (data.message != null & data.message.text != null) {
-			data.message.text = btoa(data)
+			data.message.text = btoa(data.message.text)
 		}
 		return data
 	}
