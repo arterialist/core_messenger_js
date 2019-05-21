@@ -1,15 +1,5 @@
 var nickname = undefined
-var local_port = undefined
 var listening = false
-
-var hasIncomingConnection = false
-var incomingConnection = undefined
-var incomingConnectionAddress = undefined
-
-var incomingConnectionCallback = undefined
-var newMessageCallback = undefined
-var invalidMessageCallback = undefined
-var peerDisconnectedCallback = undefined
 
 var peers = {}
 var incomingConnections = {}
