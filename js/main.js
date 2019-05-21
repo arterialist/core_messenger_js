@@ -32,11 +32,11 @@ function main_sendMessage() {
 	}
 }
 
-function main_onMessageReceivedCallback(messageText, peer) {
+function main_onMessageReceivedCallback(message, peer) {
 
-	messageType = "their"
+	var messageType = "their"
 
-	messageHtml = "<div class='message-container'> <div class='message message-{0}'> <div class='message-title'>{1}</div> <div class='message-body'>{2}</div> </div> </div>".format(messageType, peer.peer_id, messageText)
+	var messageHtml = "<div class='message-container'> <div class='message message-{0}'> <div class='message-title'>{1}</div> <div class='message-body'>{2}</div> </div> </div>".format(messageType, peer.peer_id, message.message.text)
 	messagesDOM = messagesDOM + messageHtml
 
 	document.getElementsByClassName("message-list")[0].innerHTML = messagesDOM
@@ -71,3 +71,5 @@ function main_showSettings() {
 function main_closeSettings() {
 	window.close()
 }
+
+onMessageReceivedCallback = main_onMessageReceivedCallback
