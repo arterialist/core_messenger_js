@@ -204,6 +204,10 @@ a {
     margin-bottom: 3px;
 }
 
+.message-my > .message-title {
+    display: none;
+}
+
 .message-container {
     display: flex;
     flex-direction: column;

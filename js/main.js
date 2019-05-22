@@ -18,15 +18,35 @@ function main_getDialogHtml(dialog) {
 	}
 
 	var dialogHtml =
-		"<div class='inside' data-peer-id='{0}'> <div> <img src='{1}' alt='icon'> </div> <div> <p>Dialog With {2}</p> <p>{3}:{4}</p> </div> </div>\n".format(
+		"<div class='inside' data-peer-id='{0}' onclick='main_loadMessages(this)'> <div> <img src='{1}' alt='icon'> </div> <div> <p>Dialog With {2}</p> <p>{3}:{4}</p> </div> </div>\n".format(
 			dialog.peer_id, chatIcon, dialog.nickname, dialog.host, dialog.port)
 	return dialogHtml
+}
+
+function main_getMessageHtml(peer_id, message) {
+	var messageTypeClass = 'message-my'
+
+	if (message.mine) {
+		messageType = 'message-my'
+	} else {
+		messageType = 'message-their'
+	}
+
+	var messageHtml = "<div class='message-container' data-message-id='{0}'> <div class='message {1}'> <div class='message-title'>{2}</div> <div class='message-body'>{3}</div> </div> </div>"
+		.format(message.message_id, messageTypeClass, peer_id, message.text)
+	return messageHtml
 }
 
 function main_addDialogToDom(dialog) {
 	var dialogHtml = main_getDialogHtml(dialog)
 	dialogsDOM = dialogsDOM + dialogHtml
 	document.getElementsByClassName("case")[0].innerHTML = dialogsDOM
+}
+
+function main_addMessageToDom(peer_id, message) {
+	var messageHtml = main_getMessageHtml(peer_id, message)
+	messagesDOM = messagesDOM + messageHtml
+	document.getElementsByClassName("message-list")[0].innerHTML = messagesDOM
 }
 
 function main_connectToClient() {
@@ -49,23 +69,30 @@ function main_sendMessage() {
 
 		message = new Message(null, null, messageText, null, true)
 		packet = new Packet(new NewMessageAction(), message)
-		sendMessage(sockets[currentDialog]["peer"].peer_id, packet)
-
-		messageHtml = "<div class='message-container'> <div class='message message-my'> <div class='message-title'></div> <div class='message-body'>{0}</div> </div> </div>".format(messageText)
-		messagesDOM = messagesDOM + messageHtml
-
-		document.getElementsByClassName("message-list")[0].innerHTML = messagesDOM
+		const peer_id = sockets[currentDialog]["peer"].peer_id;
+		var msgCopy = Object.assign({}, message)
+		sendMessage(peer_id, packet)
+		saveMessage(peer_id, msgCopy)
+		main_addMessageToDom(peer_id, msgCopy)
 	}
 }
 
-function main_onMessageReceivedCallback(message, peer) {
-
-	var messageType = "their"
-
-	var messageHtml = "<div class='message-container'> <div class='message message-{0}'> <div class='message-title'>{1}</div> <div class='message-body'>{2}</div> </div> </div>".format(messageType, peer.peer_id, message.message.text)
-	messagesDOM = messagesDOM + messageHtml
-
+function main_clearMessagesList() {
+	messagesDOM = ""
 	document.getElementsByClassName("message-list")[0].innerHTML = messagesDOM
+}
+
+function main_loadMessages(element) {
+	main_clearMessagesList()
+	var peerId = element.getAttribute("data-peer-id")
+	var messages = getMessages(peerId)
+	messages.forEach(message => {
+		main_addMessageToDom(peerId, message)
+	});
+}
+
+function main_onMessageReceivedCallback(message, peer) {
+	main_addMessageToDom(peer.peer_id, message.message)
 }
 
 function main_settingsShowGeneralTab() {
