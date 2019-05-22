@@ -27,9 +27,9 @@ function main_getMessageHtml(peer_id, message) {
 	var messageTypeClass = 'message-my'
 
 	if (message.mine) {
-		messageType = 'message-my'
+		messageTypeClass = 'message-my'
 	} else {
-		messageType = 'message-their'
+		messageTypeClass = 'message-their'
 	}
 
 	var messageHtml = "<div class='message-container' data-message-id='{0}'> <div class='message {1}'> <div class='message-title'>{2}</div> <div class='message-body'>{3}</div> </div> </div>"
