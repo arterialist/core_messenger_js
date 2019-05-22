@@ -92,7 +92,10 @@ function main_loadMessages(element) {
 }
 
 function main_onMessageReceivedCallback(message, peer) {
-	main_addMessageToDom(peer.peer_id, message.message)
+	saveMessage(peer.peer_id, message.message)
+	if (peer.peer_id == sockets[currentDialog]["peer"].peer_id) {
+		main_addMessageToDom(peer.peer_id, message.message)
+	}
 }
 
 function main_settingsShowGeneralTab() {
