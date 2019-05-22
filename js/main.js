@@ -70,7 +70,7 @@ function main_sendMessage() {
 		const peer_id = sockets[currentDialog]["peer"].peer_id;
 		message = new Message(null, null, messageText, null, true)
 		saveMessage(peer_id, msgCopy)
-		main_addMessageToDom(peer_id, msgCopy)
+		main_addMessageToDom(peer_id, message)
 		var msgCopy = Object.assign({}, message)
 		msgCopy.mine = false
 		packet = new Packet(new NewMessageAction(), msgCopy)
