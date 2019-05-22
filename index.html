@@ -6,27 +6,31 @@
     <title>Core Messenger</title>
     <link rel="stylesheet" type="text/css" href="css/main.css">
     <link rel="stylesheet" type="text/css" href="css/colors.css">
-
+    
     <script src="js/init.js"></script>
-    <script src="js/main.js"></script>
-
+    
     <script src="js/client/config.js"></script>
-
+    
     <script src="js/client/models/base.js"></script>
     <script src="js/client/models/tools.js"></script>
     <script src="js/client/models/peers.js"></script>
     <script src="js/client/models/actions.js"></script>
     <script src="js/client/models/packets.js"></script>
     <script src="js/client/models/messages.js"></script>
-
+    
     <script src="js/client/modules/module.js"></script>
     <script src="js/client/modules/default_modules.js"></script>
-
+    
     <script src="js/client/layers.js"></script>
     <script src="js/client/client_base.js"></script>
+    
+    <script src="js/models/chat.js"></script>
+    <script src="js/iotools/storageHelper.js"></script>
+    
+    <script src="js/main.js"></script>
 </head>
 
-<body>
+<body onload=main_onLoaded()>
     <header>
         <div class="position">
             <div class="container-left">
@@ -51,7 +55,7 @@
                 <div>
                     <div class="connect">
                         <p>Подключиться к:</p>
-                        <button>Сервер</button>
+                        <button onclick="main_connectToClient()">Сервер</button>
                         <button onclick="main_connectToClient()">Клиент</button>
                     </div>
                     <div class="dialog">
