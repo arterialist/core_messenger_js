@@ -67,13 +67,14 @@ function main_sendMessage() {
 	if (sockets[currentDialog]) {
 		messageText = document.getElementById("input-message-content").value
 
-		message = new Message(null, null, messageText, null, true)
-		packet = new Packet(new NewMessageAction(), message)
 		const peer_id = sockets[currentDialog]["peer"].peer_id;
-		var msgCopy = Object.assign({}, message)
-		sendMessage(peer_id, packet)
+		message = new Message(null, null, messageText, null, true)
 		saveMessage(peer_id, msgCopy)
 		main_addMessageToDom(peer_id, msgCopy)
+		var msgCopy = Object.assign({}, message)
+		msgCopy.mine = false
+		packet = new Packet(new NewMessageAction(), msgCopy)
+		sendMessage(peer_id, packet)
 	}
 }
 
