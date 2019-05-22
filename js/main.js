@@ -75,6 +75,7 @@ function main_sendMessage() {
 		msgCopy.mine = false
 		packet = new Packet(new NewMessageAction(), msgCopy)
 		sendMessage(peer_id, packet)
+		document.getElementById("input-message-content").value = ""
 	}
 }
 
